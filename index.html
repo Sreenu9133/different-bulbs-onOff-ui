@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bulb Room</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="room">
+
+    <div id="bulb" class="bulb bulb1"></div>
+
+    <!-- image bulb (initially hidden) -->
+    <img id="bulbImg"
+         src="https://www.w3schools.com/js/pic_bulboff.gif"
+         class="bulb-img">
+
+    <label class="switch">
+        <input type="checkbox" id="toggle">
+        <span class="slider"></span>
+    </label>
+
+</div>
+
+<script>
+    let bulb = document.getElementById("bulb");
+let bulbImg = document.getElementById("bulbImg");
+let toggle = document.getElementById("toggle");
+
+let bulbs = ["bulb1","bulb2","bulb3","bulb4","image"];
+let index = 0;
+
+toggle.addEventListener("change",()=>{
+
+if(toggle.checked){
+
+if(bulbs[index] === "image"){
+
+bulbImg.src="https://www.w3schools.com/js/pic_bulbon.gif";
+
+}else{
+
+bulb.classList.add("on");
+
+}
+
+document.body.style.background="#333";
+
+}else{
+
+if(bulbs[index] === "image"){
+
+bulbImg.src="https://www.w3schools.com/js/pic_bulboff.gif";
+
+}else{
+
+bulb.classList.remove("on");
+
+}
+
+document.body.style.background="#111";
+
+index++;
+
+if(index >= bulbs.length){
+index = 0;
+}
+
+/* switch bulb */
+
+if(bulbs[index] === "image"){
+
+bulb.style.display="none";
+bulbImg.style.display="block";
+
+}else{
+
+bulbImg.style.display="none";
+bulb.style.display="block";
+bulb.className="bulb " + bulbs[index];
+
+}
+
+}
+
+});
+</script>
+
+</body>
+</html>
